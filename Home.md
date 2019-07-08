@@ -4,5 +4,5 @@ Gogue (a portmanteau of Go and Rogue...I know, I know) aims to be a comprehensiv
 
 ## Getting Started ##
 1. [[Setting up BearLibTerminal (Windows)]]
-2. [[Setting-up-a-new-Gogue-project-(Windows)]]
+2. [[Setting up a new Gogue project (Windows)]]
 
