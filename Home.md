@@ -10,4 +10,9 @@ Gogue (a portmanteau of Go and Rogue...I know, I know) aims to be a comprehensiv
 
 ## Writing a simple Roguelike using Gogue
  - [[ Part 1 - The player character]]
+ - [[ Part 2 - Generating a map]]
+ - [[ Part 3 - Populating the map]]
+ - [[ Part 4 - Combat]]
+ - [[ Part 5 - Items, Inventory, and Screens]]
+ - More coming soon
 
