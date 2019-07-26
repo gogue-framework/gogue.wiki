@@ -66,6 +66,6 @@ The actual game loop is pretty straight forward: we're setting some text, printi
 
 With all this code in place, lets do one last piece of housekeeping. We need a copy of the BearLibTerminal dll and lib files in our game directory before we can run our compiled game. Go grab  a copy of each from your bearlibterminal download, and paste them into our project directory.
 
-With all that done, a `git build` in the project directory should cause Modules to reach out and grab Gogue, and use it to build your application. Running the resulting .exe will display a Gogue window, with the text we printed centered in the screen. 
+With all that done, a `go build` in the project directory should cause Modules to reach out and grab Gogue, and use it to build your application. Running the resulting .exe will display a Gogue window, with the text we printed centered in the screen. 
 
 Congratulations! You've got your first Gogue application up and running!
