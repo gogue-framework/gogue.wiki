@@ -5,8 +5,10 @@ Gogue (a portmanteau of Go and Rogue...I know, I know) aims to be a comprehensiv
 ## Getting Started ##
  - [[Setting up BearLibTerminal (Windows)]]
  - [[Setting up BearLibTerminal (Linux)]] (Coming Soon)
+ - [[Setting up BearLibTerminal (Mac)]] (Coming Soon)
  - [[Setting up a new Gogue project (Windows)]]
  - [[Setting up a new Gogue Project (Linux)]] (Coming Soon)
+ - [[Setting up a new Gogue Project (Mac)]] (Coming Soon)
 
 ## Writing a simple Roguelike using Gogue
  - [[ Part 1 - The player character]]
