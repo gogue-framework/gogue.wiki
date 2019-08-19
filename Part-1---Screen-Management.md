@@ -336,3 +336,6 @@ Finally, we get into our main game loop. Three things occur: first, we call `Han
 At this point, you should be able to run the game, and navigate between the menu and game screen by pressing the up arrow, and down arrow, depending on the screen you are on. The game should switch between the screens as you do so.
 
 We've now got the basis for the rest of our game. Screens will play a big role as we develop further, being for things like menus, settings pages, stats pages, etc.
+
+#### Homework
+Implement a Win and Lose screen, that let the player know they have won or lost. The user should be able to navigate to these screens via a new key for each, from the game screen. They should provide a way to exit the application, or navigate back to the title screen.
