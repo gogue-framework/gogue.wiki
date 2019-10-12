@@ -273,4 +273,6 @@ func (gs GameScreen) Render() {
 
 And with that, we're done. If you run your game, you should see a little `@` showing up at coordinates {10, 10} on the screen. That was a lot of work just to get something so small drawn to the screen...but, in the end, we've set up a relatively elegant system for handling hundreds of entities with minimal stress on us as developers.
 
+![Look at that little guy!](https://i.imgur.com/w2fubx3.png)
+
 Next up, moving the player around!
