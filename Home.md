@@ -5,7 +5,7 @@ Gogue (a portmanteau of Go and Rogue...I know, I know) aims to be a comprehensiv
 ## Getting Started ##
 ### Installing Bearlibterminal
  - [[Setting up BearLibTerminal (Windows)]]
- - [[Setting up BearLibTerminal (Linux)]] (Coming Soon)
+ - [[Setting up BearLibTerminal (Linux)]]
  - [[Setting up BearLibTerminal (Mac)]]
 
 ### Setting up Gogue
