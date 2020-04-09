@@ -1,4 +1,4 @@
-In this article, we'll walk through the initial setup required to start developing a project using Gogue on Windows. We'll assume you have BearLibTerminal setup correctly on your machine, as outlined in the setup articles. If you haven't done that yet, do so now, we'll need BearLibTerminal correctly configured to run a Gogue project.
+In this article, we'll walk through the initial setup required to start developing a project using Gogue. We'll assume you have BearLibTerminal setup correctly on your machine, as outlined in the setup articles. If you haven't done that yet, do so now, we'll need BearLibTerminal correctly configured to run a Gogue project.
 
 The very first thing we'll need to do is start a new Go project. For this article, I'll call my project `GogueRoguelike`. Create a new directory at `$GOPATH/src/GogueRoguelike`. Once that is created we're going to initialize a Go module in this project (this assumes you're using at least Go version 1.11). We're eventually going to add `github.com/jcerise/gogue` as an import in our project, and this automatically grab the dependency, and keep track of versioning for us, no `go get ...` required.
 
@@ -6,14 +6,13 @@ The very first thing we'll need to do is start a new Go project. For this articl
 
 That command should create a `go.mod` file in your directory.
 
-But, we'll also need to include bearlibterminal in our requirements as well. To do this, open up your newly minted go.mod, and add the following lines:
+Now, require Gogue:
 
 ```
-require bearlibterminal v0.0.0
-replace bearlibterminal v0.0.0 => <$GOPATH>/src/bearlibterminal
+require github.com/gogue-framework/gogue v0.0.2-alpha
 ```
 
-This will add our bearlibterminal application as a local import, and will allow us to properly compile Gogue. The actual Gogue requirement will be handled and added automatically when we build our project.
+I'm using v0.0.2-alpha, but this tutorial will be up to date for whatever version happens to be the latest. You can also just write the code below, and run `go build` on your project to let Go figure out the latest version of Gogue to download and use.
 
 Next, lets create a `main.go` file in the project directory. Let's start out by putting the following code into the main file:
 
@@ -21,7 +20,8 @@ Next, lets create a `main.go` file in the project directory. Let's start out by 
 package main
 
 import (
-	"github.com/jcerise/gogue"
+	"github.com/gogue-framework/gogue/ui"
+	"runtime"
 )
 
 var (
@@ -30,18 +30,22 @@ var (
 )
 
 func init() {
-	// Initialize a new Gogue terminal
-	windowWidth = 150
-	windowHeight = 50
-	gogue.InitConsole(windowWidth, windowHeight, "My Golang Roguelike", false)
+	runtime.LockOSThread()
+
+	windowWidth = 50
+	windowHeight = 25
+	ui.InitConsole(windowWidth, windowHeight, "Gogue Powered Roguelike", false)
+	ui.SetPrimaryFont(16, "press-start.ttf")
 }
 ```
 
-We're first importing `github.com/jcerise/gogue` as a standard import. Modules will handle grabbing Gogue once we build this project. 
+We're first importing `github.com/gogue-framework/gogue` as a standard import. Modules will handle grabbing Gogue once we build this project. 
 
 Next, we're setting a couple of variables for, you guessed it, the size of the window we want Gogue to create for our game.
 
-Finally, we're creating an init function that sets up a Gogue terminal, which will display our game. This code will create a window that is 150x50, with a title of "My Golang Roguelike", not in fullscreen mode. Init will also handle opening the terminal window for us, so there is no need to explicitly call `open()`.
+Finally, we're creating an init function that sets up a Gogue terminal, which will display our game. This code will create a window that is 50x25, with a title of "Gogue Powered Roguelike", not in fullscreen mode. Init will also handle opening the terminal window for us, so there is no need to explicitly call `open()`.
+
+I'm also setting a font to use here, at size 16. I'm using the PressStart font (https://fonts.google.com/specimen/Press+Start+2P). If you want to use that, download the TTF file, and stick it in the root of your project, called `press-start.ttf`. If you don't feel like using a custom font, you can omit the `SetPrimaryFont` line, and use Gogues default font, which looks perfectly Rogue-y.
 
 Next, lets add a `main` method that will actually draw something to our window, and process a (very boring) game loop until the user terminates the program:
 
@@ -72,8 +76,6 @@ Our main function does a couple of things. First, we set the global composition 
 Next, we call `gogue.Refresh()`, which will actually render our window (when refresh is called for the first time, it renders the window, each subsequent time will re-draw the window, which is why we have this initial call outside of our loop).
 
 The actual game loop is pretty straight forward: we're setting some text, printing that text to the terminal, and then re-drawing the terminal with the text displayed. We do this indefinitely until the user terminates the program. Upon the loop exiting for some reason, we call `gogue.CloseConsole()`, which will effectively terminate our game.
-
-With all this code in place, lets do one last piece of housekeeping. We need a copy of the BearLibTerminal dll and lib files in our game directory before we can run our compiled game. Go grab  a copy of each from your bearlibterminal download, and paste them into our project directory.
 
 With all that done, a `go build` in the project directory should cause Modules to reach out and grab Gogue, and use it to build your application. Running the resulting .exe will display a Gogue window, with the text we printed centered in the screen. 
 
