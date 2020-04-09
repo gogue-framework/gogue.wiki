@@ -1,6 +1,6 @@
 In order to use Gogue, [BearLibTerminal](http://foo.wyrd.name/en:bearlibterminal) must be present and configured on your system. The choice to use BearLibTerminal (henceforth BLT) was made due to its wonderful set of functionality, and generally easy to use API.
 
-Unfortunately, Windows is the most complicated system to get BearLibTerminal (using the Go bindings, at least) running on, out of the three (Windows, Linux, Mac), due to a lack of GCC compiler, and some other quirks.
+Unfortunately, Windows is the most complicated system to get BearLibTerminal (using the Go bindings, at least) running on, out of the three (Windows, Linux, Mac), due to a lack of GCC compiler, and some other quirks. In particular, we can't use the gogue-framework Go Package, as we need some Windows specific bindings in our BearLibTerminal package. So, these instructions will walk you through creating a local BearLibTerminal Go package to use in your project.
 
 1. Download BLT for Windows [here](http://foo.wyrd.name/en:bearlibterminal#download) - Make sure to get the Windows distribution. Un-archive it somewhere.
 
