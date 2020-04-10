@@ -12,7 +12,7 @@ Lets dig right in. Starting with the example from [[Setting-up-a-new-Gogue-proje
 package main
 
 import (
-	"github.com/jcerise/gogue"
+	"github.com/jcerise/gogue/ui"
 )
 
 var (
@@ -24,27 +24,27 @@ func init() {
 	// Initialize a new Gogue terminal
 	windowWidth = 150
 	windowHeight = 50
-	gogue.InitConsole(windowWidth, windowHeight, "My Golang Roguelike", false)
+	ui.InitConsole(windowWidth, windowHeight, "My Golang Roguelike", false)
 }
 
 func main() {
 
 	// Set the global composition mode
-	gogue.SetCompositionMode(0)
+	ui.SetCompositionMode(0)
 
-	gogue.Refresh()
+	ui.Refresh()
 
 	// Initialize our main game loop
 	for {
 
 		text := "Welcome to Gogue!"
 
-		gogue.PrintText((windowWidth / 2) - (len(text) / 2), windowHeight / 2, text, "white", "", 0)
+		ui.PrintText((windowWidth / 2) - (len(text) / 2), windowHeight / 2, 0, 0, text, "white", "", 0)
 
-		gogue.Refresh()
+		ui.Refresh()
 	}
 
-	gogue.CloseConsole()
+	ui.CloseConsole()
 }
 ```
 
@@ -95,7 +95,7 @@ func (ts TitleScreen) Exit() {
 ```go
 func (ts TitleScreen) Render() {
 	// Clear the entire window
-	gogue.ClearWindow(windowWidth, windowHeight, 0)
+	ui.ClearWindow(windowWidth, windowHeight, 0)
 
 	centerX := windowWidth / 2
 	centerY := windowHeight / 2
@@ -103,8 +103,8 @@ func (ts TitleScreen) Render() {
 	title := "Gogue Roguelike"
 	instruction := "Press {Up Arrow} to begin! Or Press {ESC} to exit"
 
-	gogue.PrintText(centerX - len(title) / 2, centerY, title, "", "", 0)
-	gogue.PrintText(centerX - len(instruction) / 2, centerY + 2, instruction, "", "", 0)
+	ui.PrintText(centerX - len(title) / 2, centerY, 0, 0, title, "", "", 0)
+	ui.PrintText(centerX - len(instruction) / 2, centerY + 2, 0, 0, instruction, "", "", 0)
 }
 ```
 
@@ -116,13 +116,13 @@ Next up, `HandleInput`:
 
 ```go
 func (ts TitleScreen) HandleInput() {
-	key := gogue.ReadInput(false)
+	key := ui.ReadInput(false)
 
-	if key == gogue.KEY_ESCAPE {
+	if key == ui.KeyEscape {
 		os.Exit(0)
 	}
 
-	if key == gogue.KEY_UP {
+	if key == ui.KeyUp {
 		// Change the screen to the play screen
 		screenManager.SetScreenByName("game")
 
@@ -153,7 +153,7 @@ And with that, we have a `TitleScreen` type that implements Gogue's `Screen`. Yo
 package main
 
 import (
-	"github.com/jcerise/gogue"
+	"github.com/jcerise/gogue/ui"
 )
 
 // Title Screen
@@ -171,7 +171,7 @@ func (ts TitleScreen) Exit() {
 func (ts TitleScreen) Render() {
 	// Clear the entire window
 	for i := 0; i <= 2; i++ {
-		gogue.ClearWindow(windowWidth, windowHeight, i)
+		ui.ClearWindow(windowWidth, windowHeight, i)
 	}
 
 	centerX := windowWidth / 2
@@ -180,18 +180,18 @@ func (ts TitleScreen) Render() {
 	title := "Gogue Roguelike"
 	instruction := "Press {Up Arrow} to begin! Or Press {ESC} to exit"
 
-	gogue.PrintText(centerX - len(title) / 2, centerY, title, "", "", 0)
-	gogue.PrintText(centerX - len(instruction) / 2, centerY + 2, instruction, "", "", 0)
+	ui.PrintText(centerX - len(title) / 2, centerY, 0, 0, title, "", "", 0)
+	ui.PrintText(centerX - len(instruction) / 2, centerY + 2, 0, 0, instruction, "", "", 0)
 }
 
 func (ts TitleScreen) HandleInput() {
-	key := gogue.ReadInput(false)
+	key := ui.ReadInput(false)
 
-	if key == gogue.KEY_ESCAPE {
+	if key == ui.KeyEscape {
 		os.Exit(0)
 	}
 
-	if key == gogue.KEY_UP {
+	if key == ui.KeyUp {
 		// Change the screen to the play screen
 		screenManager.SetScreenByName("game")
 
@@ -224,7 +224,7 @@ func (gs GameScreen) Exit() {
 func (gs GameScreen) Render() {
 	// Clear the entire window
 	for i := 0; i <= 2; i++ {
-		gogue.ClearWindow(windowWidth, windowHeight, i)
+		ui.ClearWindow(windowWidth, windowHeight, i)
 	}
 
 	centerX := windowWidth / 2
@@ -233,18 +233,18 @@ func (gs GameScreen) Render() {
 	title := "Main Game Screen"
 	instruction := "Press {Down Arrow} to return to menu!"
 
-	gogue.PrintText(centerX - len(title) / 2, centerY, title, "", "", 0)
-	gogue.PrintText(centerX - len(instruction) / 2, centerY + 2, instruction, "", "", 0)
+	ui.PrintText(centerX - len(title) / 2, centerY, 0, 0, title, "", "", 0)
+	ui.PrintText(centerX - len(instruction) / 2, centerY + 2, 0, 0, instruction, "", "", 0)
 }
 
 func (gs GameScreen) HandleInput() {
-	key := gogue.ReadInput(false)
+	key := ui.ReadInput(false)
 
-	if key == gogue.KEY_ESCAPE {
+	if key == ui.KeyEscape {
 		os.Exit(0)
 	}
 
-	if key == gogue.KEY_DOWN {
+	if key == ui.KeyDown {
 		// Change the screen to the title screen
 		screenManager.SetScreenByName("title")
 
@@ -313,16 +313,16 @@ func main() {
 	screenManager.CurrentScreen.Render()
 
 	// Refresh the screen, so our content shows up
-    gogue.Refresh()
+    ui.Refresh()
 
 	// Init the main game loop
 	for {
 	  screenManager.CurrentScreen.HandleInput()
 	  screenManager.CurrentScreen.Render()
-	  gogue.Refresh()
+	  ui.Refresh()
 	}
 
-	gogue.CloseConsole()
+	ui.CloseConsole()
 }
 
 ```
@@ -338,4 +338,5 @@ At this point, you should be able to run the game, and navigate between the menu
 We've now got the basis for the rest of our game. Screens will play a big role as we develop further, being for things like menus, settings pages, stats pages, etc.
 
 #### Homework
+
 Implement a Win and Lose screen, that let the player know they have won or lost. The user should be able to navigate to these screens via a new key for each, from the game screen. They should provide a way to exit the application, or navigate back to the title screen.
