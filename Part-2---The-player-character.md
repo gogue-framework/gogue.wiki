@@ -105,7 +105,7 @@ Cool, our entities can now have a location. Next, lets create a component that w
 
 ```go
 type AppearanceComponent struct {
-    Glyph gogue.Glyph
+    Glyph ui.Glyph
     Layer int
     Name string
     Description string
@@ -154,7 +154,7 @@ With our components registered, lets go ahead and add them to our player entity,
 
 ```go
 // Give the player an appearance
-	playerGlyph := gogue.NewGlyph("@", "white", "")
+	playerGlyph := ui.NewGlyph("@", "white", "")
 	playerAppearance := AppearanceComponent{Glyph: playerGlyph, Layer: 1, Name: "Player", Description: ""}
 	controller.AddComponent(player, playerAppearance)
 
@@ -183,9 +183,9 @@ func (sr SystemRender) Process() {
 
 			// Clear the cell this entity occupies, so it is the only glyph drawn there
 			for i := 0; i <= 2; i++ {
-				gogue.ClearArea(pos.X, pos.Y, 1, 1, i)
+				ui.ClearArea(pos.X, pos.Y, 1, 1, i)
 			}
-			gogue.PrintGlyph(pos.X, pos.Y, appearance.Glyph, "", appearance.Layer)
+			ui.PrintGlyph(pos.X, pos.Y, appearance.Glyph, "", appearance.Layer)
 		}
 	}
 }
@@ -215,7 +215,7 @@ Next, lets go to our main game loop. We're going to modify it a bit to accommoda
 ```go
 func main() {
 	// Set the global composition mode
-	gogue.SetCompositionMode(0)
+	ui.SetCompositionMode(0)
 
 	// Register all of our screens
 	registerScreens()
@@ -234,32 +234,32 @@ func main() {
 	screenManager.CurrentScreen.Render()
 
 	// Refresh the screen, so our content shows up
-    gogue.Refresh()
+    ui.Refresh()
 
 	// Init the main game loop
 	for {
 		// First up, clear everything off the screen
 		for i := 0; i <= 2; i++ {
-			gogue.ClearWindow(windowWidth, windowHeight, i)
+			ui.ClearWindow(windowWidth, windowHeight, i)
 		}
+        
+        screenManager.CurrentScreen.HandleInput()
 
 		// Check if the current screen requires the ECS. If so, process all systems. If not, handle any input the screen
 		// requires, and do not process and ECS systems
 		if screenManager.CurrentScreen.UseEcs() {
 			controller.Process(excludedSystems)
-		} else {
-			screenManager.CurrentScreen.HandleInput()
 		}
 
 		screenManager.CurrentScreen.Render()
-		gogue.Refresh()
+		ui.Refresh()
 	}
 
 	gogue.CloseConsole()
 }
 ```
 
-There are a few new things going on here. First, we're calling our `registerSystems` function here to bind our systems with our entity controller. Next we're defining a new variable called `excludedSystems`. This will allow us to defer processing systems to a manual point, if we so desire. We'll see how this can be useful in a later tutorial. Next, in our actual loop, we're checking if the current screen is defined as using the ECS or not. If you recall from the previous tutorial, we set our `GameScreen` to have `use_ecs = true`. So, when we're on our game screen, we'll process our ECS systems, otherwise, we'll just call the screens  `HandleInput` method, and let it render. 
+There are a few new things going on here. First, we're calling our `registerSystems` function here to bind our systems with our entity controller. Next we're defining a new variable called `excludedSystems`. This will allow us to defer processing systems to a manual point, if we so desire. We'll see how this can be useful in a later tutorial. Next, in our actual loop, we wait on any input from the user, using the controls defined for the screen, then we're checking if the current screen is defined as using the ECS or not. If you recall from the previous tutorial, we set our `GameScreen` to have `use_ecs = true`. So, when we're on our game screen, we'll process our ECS systems. 
 
 Thats pretty much it. The flow for our current setup each time through the loop looks like: clear the screen, check if the screen is using the ECS, if not, process the screens input, and render. If it is using the ECS, call each systems `Process` method. In this case, we'll call our SystemRenders `Process`, which will draw any entities to the screen that meet our criteria. 
 
