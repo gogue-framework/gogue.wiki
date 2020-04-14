@@ -337,6 +337,8 @@ At this point, you should be able to run the game, and navigate between the menu
 
 We've now got the basis for the rest of our game. Screens will play a big role as we develop further, being for things like menus, settings pages, stats pages, etc.
 
+The code for this part of the tutorial can be found [here](https://github.com/gogue-framework/gogue-rogue-example), tagged as [v1.0.0-tutorial1](https://github.com/gogue-framework/gogue-rogue-example/tree/v1.0.0-tutorial1)
+
 #### Homework
 
 Implement a Win and Lose screen, that let the player know they have won or lost. The user should be able to navigate to these screens via a new key for each, from the game screen. They should provide a way to exit the application, or navigate back to the title screen.
