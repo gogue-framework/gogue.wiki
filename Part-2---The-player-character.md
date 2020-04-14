@@ -276,3 +276,5 @@ And with that, we're done. If you run your game, you should see a little `@` sho
 ![Look at that little guy!](https://i.imgur.com/w2fubx3.png)
 
 Next up, moving the player around!
+
+The code for this part of the tutorial can be found [here](https://github.com/gogue-framework/gogue-rogue-example), tagged as [v1.0.0-tutorial2](https://github.com/gogue-framework/gogue-rogue-example/tree/v1.0.0-tutorial2)
