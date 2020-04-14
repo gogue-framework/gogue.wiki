@@ -51,17 +51,17 @@ Lets see this in practice. First up, we need to add a movement system. In `syste
 
 ```go
 type SystemInput struct {
-	entityController *ecs.Controller
+	ecsController *ecs.Controller
 }
 
 func (is SystemInput) Process() {
 	// Get all entities that can be controlled by the player. Most of the time, this will just be the player entity, but
 	// it may be possible to take control of other entities. This system will block until the player has taken an action
-	key := gogue.ReadInput(false)
+	key := ui.ReadInput(false)
 
-	if key == gogue.KEY_ESCAPE {
+	if key == ui.KeyEscape {
 		// Shift the screen back to the title screen
-		screenManager.SetScreenByName("title")
+		_ = screenManager.SetScreenByName("title")
 
 		// Render the screen
 		screenManager.CurrentScreen.Render()
@@ -70,35 +70,35 @@ func (is SystemInput) Process() {
 	}
 
 	// Fow now, just handle movement
-	if controller.HasComponent(player, PositionComponent{}.TypeOf()) && controller.HasComponent(player, AppearanceComponent{}.TypeOf()) {
+	if ecsController.HasComponent(player, PositionComponent{}.TypeOf()) && ecsController.HasComponent(player, AppearanceComponent{}.TypeOf()) {
 
 		// Check if the player is currently capable of movement (has a movement component)
-		if controller.HasComponent(player, MovementComponent{}.TypeOf()) {
-			pos := controller.GetComponent(player, PositionComponent{}.TypeOf()).(PositionComponent)
+		if ecsController.HasComponent(player, MovementComponent{}.TypeOf()) {
+			pos := ecsController.GetComponent(player, PositionComponent{}.TypeOf()).(PositionComponent)
 
 			// Clear the existing appearance from the screen, since it will be moving. This will prevent artifact trails.
-			gogue.PrintGlyph(pos.X, pos.Y, gogue.EmptyGlyph, "", 1)
+			ui.PrintGlyph(pos.X, pos.Y, ui.EmptyGlyph, "", 1)
 
 			var dx, dy, newX, newY int
 
 			switch key {
-			case gogue.KEY_RIGHT, gogue.KEY_L:
+			case ui.KeyRight, ui.KeyL:
 				dx, dy = 1, 0
-			case gogue.KEY_LEFT, gogue.KEY_H:
+			case ui.KeyLeft, ui.KeyH:
 				dx, dy = -1, 0
-			case gogue.KEY_UP, gogue.KEY_K:
+			case ui.KeyUp, ui.KeyK:
 				dx, dy = 0, -1
-			case gogue.KEY_DOWN, gogue.KEY_J:
+			case ui.KeyDown, ui.KeyJ:
 				dx, dy = 0, 1
 			}
 
 			newX = dx + pos.X
 			newY = dy + pos.Y
 
-			gogue.PrintGlyph(pos.X, pos.Y, gogue.EmptyGlyph, "", 1)
+			ui.PrintGlyph(pos.X, pos.Y, ui.EmptyGlyph, "", 1)
 
 			newPos := PositionComponent{X: newX, Y: newY}
-			controller.UpdateComponent(player, PositionComponent{}.TypeOf(), newPos)
+			ecsController.UpdateComponent(player, PositionComponent{}.TypeOf(), newPos)
 		}
 	}
 }
@@ -109,7 +109,7 @@ Thats a lot of code, so lets walk through it.
 First, we define our Gogue `System` (just a struct with a special `process` method, you'll recall). Then, in the systems `process` method, we begin by waiting for input from the player.  You'll recall that the line:
 
 ```go
-key := gogue.ReadInput(false)
+key := ui.ReadInput(false)
 ```
 
 means that we will block the execution of the program until we receive a keypress event from the user. Once we have captured the key the user pressed, we handle a special case for the `ESCAPE` key. If that key is pressed, terminate the program.
@@ -153,3 +153,6 @@ func (gs GameScreen) Enter() {
 Our ECS controller allows us to selectively call certain systems, by themselves. This comes in immensely handy in this case, as we want to render all our of renderable entities once, before we do anything else. This will call our `SystemRender` once immediately as soon as we switch the `GameScreen`, meaning that as soon as the player sees it, all our entities are rendered and ready to move. Neat.
 
 That's it! We can now move our player around the screen. This has been a lot of work, for seemingly not much functionality. But we've accomplished quite a bit, in that we have a dynamic system of adding behaviors to entities, and allowing them interact with the game world we're going to start building. Next time, we'll generate an interesting and random map for the player character to wander around in, and also implement field of view to ensure the player can't see everything at once.
+
+The code for this part of the tutorial can be found [here](https://github.com/gogue-framework/gogue-rogue-example), tagged as [v1.0.0-tutorial3](https://github.com/gogue-framework/gogue-rogue-example/tree/v1.0.0-tutorial3)
+
