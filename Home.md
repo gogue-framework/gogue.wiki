@@ -20,7 +20,8 @@ All code for this tutorial can be found [here](https://github.com/gogue-framewor
  - [[ Part 4 - Generating a map ]]
  - [[ Part 5 - Field of vision and exploration ]]
  - [[ Part 6 - Populating the map ]]
- - [[ Part 7 - Combat ]]
- - [[ Part 8 - Items, Inventory, and Menus ]]
- - [[ Part 9 - Progression ]]
+ - [[ Part 7 - Messages and information ]]
+ - [[ Part 8 - Combat ]]
+ - [[ Part 9 - Items, Inventory, and Menus ]]
+ - [[ Part 10 - Progression ]]
 
